@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../components/Layout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} - Autotelic Mind`}>
+  <article class="mb-12">
+    <a href="/blog" class="text-green-500 hover:underline hover:underline-offset-4 text-sm">&larr; Back to Blog</a>
+    <time class="block mt-6 text-sm text-neutral-400" datetime={post.data.date}>
+      {new Date(post.data.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+    </time>
+    <h1 class="mt-2 mb-8 text-4xl font-bold">{post.data.title}</h1>
+    <div class="prose prose-lg prose-invert">
+      <Content />
+    </div>
+  </article>
+</Layout>
