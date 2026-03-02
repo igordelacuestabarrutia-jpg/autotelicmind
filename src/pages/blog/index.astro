@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../components/Layout.astro";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+---
+
+<Layout title="Blog - Autotelic Mind">
+  <h1 class="mb-4 text-4xl font-bold">Blog</h1>
+  <p class="mb-12 text-lg text-neutral-400">Exploring intrinsic motivation, flow, and the autotelic mindset in technology.</p>
+  <div class="space-y-8">
+    {posts.map((post) => (
+      <a href={`/blog/${post.id}`} class="block p-6 border rounded-sm border-neutral-600 hover:border-green-500 transition-colors">
+        <time class="text-sm text-neutral-400" datetime={post.data.date}>
+          {new Date(post.data.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        </time>
+        <h2 class="mt-2 text-2xl font-bold">{post.data.title}</h2>
+        <p class="mt-2 text-neutral-300">{post.data.description}</p>
+      </a>
+    ))}
+  </div>
+</Layout>
