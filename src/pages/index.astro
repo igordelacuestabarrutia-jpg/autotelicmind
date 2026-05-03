@@ -1,71 +1,223 @@
 ---
-import { getEntry } from "astro:content";
-import Alert from "../components/Alert.astro";
-import Guide from "../components/Guide.astro";
 import Layout from "../components/Layout.astro";
-import TableRow from "../components/TableRow.astro";
-import { supabase } from "../utils/database";
 
-export const prerender = false;
+const traits = [
+  {
+    title: "Intrinsic Curiosity",
+    body: "Pursues questions for the pleasure of asking them, not for grades, applause, or a payoff at the end.",
+  },
+  {
+    title: "Effortless Focus",
+    body: "Slips into deep concentration easily and stays there, because the task itself is the reward.",
+  },
+  {
+    title: "Comfort with Difficulty",
+    body: "Treats challenge as an invitation. Hard problems aren't obstacles — they're the point.",
+  },
+  {
+    title: "Low Fear of Failure",
+    body: "Outcomes are still tracked, but they don't dictate self-worth. Mistakes become data.",
+  },
+  {
+    title: "Self-Directed Goals",
+    body: "Sets its own targets rather than waiting to be assigned them, and adjusts them as understanding grows.",
+  },
+  {
+    title: "Presence",
+    body: "Lives inside the activity rather than rehearsing the future or replaying the past.",
+  },
+];
 
-let frameworks;
-let frameworksError;
+const practices = [
+  {
+    n: "01",
+    title: "Choose tasks that matter to you",
+    body: "Begin with what already pulls your attention — even something small. Autotelic engagement is built on genuine interest, not obligation.",
+  },
+  {
+    n: "02",
+    title: "Set goals you can feel",
+    body: "Replace vague ambitions with concrete, immediate ones. A goal you can act on this hour will engage you more than one a year away.",
+  },
+  {
+    n: "03",
+    title: "Match challenge to skill",
+    body: "Too easy and attention drifts; too hard and anxiety floods in. Stay just past the edge of comfortable competence.",
+  },
+  {
+    n: "04",
+    title: "Listen to feedback in real time",
+    body: "Notice what's working as you go. Tight, honest feedback loops are how skill compounds — and how flow takes hold.",
+  },
+  {
+    n: "05",
+    title: "Protect your attention",
+    body: "Remove the ambient interruptions: notifications, half-open tabs, background noise. Depth needs uninterrupted runway.",
+  },
+  {
+    n: "06",
+    title: "Reflect, don't ruminate",
+    body: "After the work, ask what you learned — not whether you were good enough. The autotelic mind is built by curiosity turned inward.",
+  },
+];
 
-// Fetch frameworks data from Supabase if connection is set up
-if (supabase) {
-  const { data, error } = await supabase
-    .from("frameworks")
-    .select("*")
-    .order("likes", { ascending: false });
-  frameworks = data;
-  frameworksError = error;
-}
-
-// Get guides
-const connectGuide = await getEntry("guides", "guide-connect-supabase");
-const fetchDataGuide = await getEntry("guides", "guide-fetch-data");
+const misconceptions = [
+  {
+    q: "Isn't this just being passionate about something?",
+    a: "Passion describes an emotion you have toward a topic. Being autotelic is a way of relating to any activity — the satisfaction lives inside the doing, not in a particular subject.",
+  },
+  {
+    q: "Does it mean ignoring outcomes?",
+    a: "No. Autotelic people often produce excellent outcomes, but their motivation isn't dependent on those outcomes arriving. They'd still do the work if no one was watching.",
+  },
+  {
+    q: "Are some people just born this way?",
+    a: "Temperament plays a role, but the underlying habits — choosing meaningful goals, calibrating challenge, paying attention — can be cultivated by anyone.",
+  },
+];
 ---
 
-<Layout title="Web Frameworks">
-  {
-    supabase ? (
-      frameworks ? (
-        <>
-          <h1 class="mb-8 text-4xl font-bold">
-            Vote for Your Favorite Web Framework
-          </h1>
-          <table class="w-full text-left">
-            <thead>
-              <tr class="font-mono text-base border-t border-b">
-                <th>Name</th>
-                <th>Logo</th>
-                <th>Likes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {frameworks?.map((framework) => (
-                <TableRow framework={framework} />
-              ))}
-            </tbody>
-          </table>
-        </>
-      ) : (
-        <>
-          {frameworksError && (
-            <Alert
-              title={frameworksError.code}
-              text={frameworksError.message}
-              variant="error"
-            />
-          )}
-          {fetchDataGuide && <Guide guide={fetchDataGuide} />}
-        </>
-      )
-    ) : (
-      <>
-        <Alert title="Finish setting up your new site" text="Before your website is ready, you must complete the steps from the guide below to create, populate, and connect your Supabase database."/>
-        {connectGuide && <Guide guide={connectGuide} />}
-      </>
-    )
-  }
+<Layout title="The Autotelic Mind">
+  <section class="pt-8 pb-20 sm:pt-16 sm:pb-32">
+    <p class="font-mono text-sm tracking-widest uppercase text-emerald-400/80 mb-6">
+      A field guide to intrinsic motivation
+    </p>
+    <h1 class="text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05] mb-8">
+      The <span class="text-emerald-400">Autotelic</span> Mind
+    </h1>
+    <p class="max-w-2xl text-xl sm:text-2xl text-neutral-300 leading-relaxed">
+      A way of being in which the activity itself is the reward — where you act
+      not for praise, payment, or a finish line, but because the doing is
+      worthwhile in its own right.
+    </p>
+  </section>
+
+  <section class="border-t border-neutral-700 py-16">
+    <div class="grid sm:grid-cols-[1fr_2fr] gap-10 sm:gap-16">
+      <h2 class="text-3xl font-bold tracking-tight">Where the word comes from</h2>
+      <div class="space-y-5 text-lg text-neutral-300 leading-relaxed">
+        <p>
+          <em class="text-white not-italic font-semibold">Autotelic</em> joins
+          two Greek roots: <span class="font-mono text-emerald-400">auto</span>
+          (self) and <span class="font-mono text-emerald-400">telos</span>
+          (goal, purpose, end). Together: <em>self-purposed</em> — an activity,
+          or a person, whose purpose lives within itself.
+        </p>
+        <p>
+          The term was given its modern meaning by the psychologist Mihaly
+          Csikszentmihalyi, whose research into <em>flow</em> in the 1970s
+          identified a recurring pattern. Across artists, athletes, surgeons,
+          and chess players, the most engaged people described their work in
+          almost identical terms: time disappeared, the ego went quiet, and
+          the reward was simply being inside the activity.
+        </p>
+        <p>
+          That orientation — toward the doing rather than the having-done — is
+          what we mean by an autotelic mind.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-neutral-700 py-16">
+    <h2 class="text-3xl font-bold tracking-tight mb-12">Six recurring traits</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-700">
+      {
+        traits.map((t) => (
+          <div class="bg-neutral-800 p-6 sm:p-8">
+            <h3 class="text-lg font-semibold mb-3 text-emerald-400">{t.title}</h3>
+            <p class="text-neutral-300 leading-relaxed">{t.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-neutral-700 py-16">
+    <div class="grid sm:grid-cols-[1fr_2fr] gap-10 sm:gap-16 mb-12">
+      <h2 class="text-3xl font-bold tracking-tight">How to cultivate it</h2>
+      <p class="text-lg text-neutral-300 leading-relaxed">
+        An autotelic disposition isn't a personality trait you either have or
+        don't. It's a practice — a way of arranging your attention so that
+        meaning has somewhere to land. A few habits do most of the work.
+      </p>
+    </div>
+    <ol class="space-y-px bg-neutral-700">
+      {
+        practices.map((p) => (
+          <li class="bg-neutral-800 p-6 sm:p-8 grid sm:grid-cols-[auto_1fr] gap-6">
+            <span class="font-mono text-emerald-400/70 text-sm tracking-widest">
+              {p.n}
+            </span>
+            <div>
+              <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+              <p class="text-neutral-300 leading-relaxed">{p.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="border-t border-neutral-700 py-16">
+    <h2 class="text-3xl font-bold tracking-tight mb-12">Autotelic vs. exotelic</h2>
+    <div class="grid sm:grid-cols-2 gap-px bg-neutral-700">
+      <div class="bg-neutral-800 p-8">
+        <p class="font-mono text-sm tracking-widest uppercase text-emerald-400/80 mb-4">
+          Autotelic
+        </p>
+        <p class="text-2xl font-semibold mb-4">The reward is inside.</p>
+        <ul class="space-y-2 text-neutral-300 leading-relaxed list-disc list-inside marker:text-emerald-400/60">
+          <li>Acts because the act is worthwhile</li>
+          <li>Energy renews through engagement</li>
+          <li>Curiosity drives the next step</li>
+          <li>Failure is information</li>
+        </ul>
+      </div>
+      <div class="bg-neutral-800 p-8">
+        <p class="font-mono text-sm tracking-widest uppercase text-neutral-400 mb-4">
+          Exotelic
+        </p>
+        <p class="text-2xl font-semibold mb-4">The reward is elsewhere.</p>
+        <ul class="space-y-2 text-neutral-300 leading-relaxed list-disc list-inside marker:text-neutral-500">
+          <li>Acts to obtain something downstream</li>
+          <li>Energy is depleted by the work</li>
+          <li>Pressure or obligation drives the next step</li>
+          <li>Failure is a verdict</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-8 text-neutral-400 text-sm leading-relaxed max-w-2xl">
+      Most lives mix both. The aim isn't to be purely autotelic — it's to
+      notice when external pressure has crowded out internal interest, and to
+      make room for the latter again.
+    </p>
+  </section>
+
+  <section class="border-t border-neutral-700 py-16">
+    <h2 class="text-3xl font-bold tracking-tight mb-12">Common misconceptions</h2>
+    <div class="space-y-8">
+      {
+        misconceptions.map((m) => (
+          <div class="border-l-2 border-emerald-400/50 pl-6">
+            <p class="text-lg font-semibold mb-2">{m.q}</p>
+            <p class="text-neutral-300 leading-relaxed">{m.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-neutral-700 py-20">
+    <blockquote class="max-w-3xl">
+      <p class="text-2xl sm:text-3xl font-medium leading-snug text-neutral-100">
+        "The autotelic self transforms potentially entropic experience into
+        flow. Therefore the rules for developing such a self are simple, and
+        they derive directly from the flow model."
+      </p>
+      <footer class="mt-6 font-mono text-sm tracking-widest uppercase text-emerald-400/80">
+        — Mihaly Csikszentmihalyi
+      </footer>
+    </blockquote>
+  </section>
 </Layout>
